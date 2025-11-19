@@ -1,0 +1,63 @@
+[2.707s] DEBUG:colcon:Command line arguments: ['/usr/bin/colcon', 'build', '--symlink-install']
+[2.707s] DEBUG:colcon:Parsed command line arguments: Namespace(ament_cmake_args=None, base_paths=['.'], build_base='build', catkin_cmake_args=None, catkin_skip_building_tests=False, cmake_args=None, cmake_clean_cache=False, cmake_clean_first=False, cmake_force_configure=False, cmake_target=None, cmake_target_skip_unavailable=False, continue_on_error=False, event_handlers=None, executor='parallel', ignore_user_meta=False, install_base='install', log_base=None, log_level=None, main=<bound method BuildVerb.main of <colcon_core.verb.build.BuildVerb object at 0x7ff24e8dbbb0>>, merge_install=False, metas=['./colcon.meta'], mixin=None, mixin_files=None, mixin_verb=('build',), packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_end=None, packages_ignore=None, packages_ignore_regex=None, packages_select=None, packages_select_build_failed=False, packages_select_by_dep=None, packages_select_regex=None, packages_select_test_failures=False, packages_skip=None, packages_skip_build_finished=False, packages_skip_by_dep=None, packages_skip_regex=None, packages_skip_test_passed=False, packages_skip_up_to=None, packages_start=None, packages_up_to=None, packages_up_to_regex=None, parallel_workers=20, paths=None, symlink_install=True, test_result_base=None, verb_extension=<colcon_core.verb.build.BuildVerb object at 0x7ff24e8dbbb0>, verb_name='build', verb_parser=<colcon_mixin.mixin.mixin_argument.MixinArgumentDecorator object at 0x7ff24e8e91c0>)
+[3.194s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) check parameters
+[3.195s] INFO:colcon.colcon_metadata.package_discovery.colcon_meta:Using configuration from '/root/.colcon/metadata/default/Gazebo.meta'
+[3.196s] INFO:colcon.colcon_metadata.package_discovery.colcon_meta:Using configuration from '/root/.colcon/metadata/default/fastdds.meta'
+[3.197s] INFO:colcon.colcon_metadata.package_discovery.colcon_meta:Using configuration from '/root/.colcon/metadata/default/fastrtps.meta'
+[3.197s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) check parameters
+[3.197s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) check parameters
+[3.197s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) check parameters
+[3.197s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) discover
+[3.197s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) discover
+[3.197s] INFO:colcon.colcon_core.package_discovery:Crawling recursively for packages in '/sim_ws/src/f1tenth_gym_ros/config'
+[3.198s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ignore', 'ignore_ament_install']
+[3.198s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore'
+[3.198s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore_ament_install'
+[3.198s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_pkg']
+[3.198s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_pkg'
+[3.198s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_meta']
+[3.198s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_meta'
+[3.198s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ros']
+[3.199s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ros'
+[3.283s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['cmake', 'python']
+[3.284s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'cmake'
+[3.286s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python'
+[3.289s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['python_setup_py']
+[3.291s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python_setup_py'
+[3.296s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extensions ['ignore', 'ignore_ament_install']
+[3.298s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extension 'ignore'
+[3.299s] Level 1:colcon.colcon_core.package_identification:_identify(build) ignored
+[3.307s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extensions ['ignore', 'ignore_ament_install']
+[3.384s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extension 'ignore'
+[3.388s] Level 1:colcon.colcon_core.package_identification:_identify(install) ignored
+[3.390s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extensions ['ignore', 'ignore_ament_install']
+[3.392s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extension 'ignore'
+[3.392s] Level 1:colcon.colcon_core.package_identification:_identify(log) ignored
+[3.392s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) using defaults
+[3.392s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) discover
+[3.392s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) using defaults
+[3.393s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) discover
+[3.393s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) using defaults
+[3.601s] INFO:colcon.colcon_core.executor:Executing jobs using 'parallel' executor
+[3.608s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete
+[3.609s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:closing loop
+[3.610s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:loop closed
+[3.610s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete finished with '0'
+[3.610s] DEBUG:colcon.colcon_core.event_reactor:joining thread
+[3.622s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.notify_send': Could not find 'notify-send'
+[3.623s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.terminal_notifier': Not used on non-Darwin systems
+[3.623s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.win32': Not used on non-Windows systems
+[3.623s] INFO:colcon.colcon_notification.desktop_notification:Sending desktop notification using 'notify2'
+[3.624s] DEBUG:colcon.colcon_notification.desktop_notification.notify2:Failed to initialize notify2: org.freedesktop.DBus.Error.Spawn.ExecFailed: /usr/bin/dbus-launch terminated abnormally without any error message
+[3.625s] DEBUG:colcon.colcon_core.event_reactor:joined thread
+[3.692s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[3.692s] INFO:colcon.colcon_core.shell:Creating prefix script '/sim_ws/src/f1tenth_gym_ros/config/install/local_setup.ps1'
+[3.699s] INFO:colcon.colcon_core.shell:Creating prefix util module '/sim_ws/src/f1tenth_gym_ros/config/install/_local_setup_util_ps1.py'
+[3.797s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/sim_ws/src/f1tenth_gym_ros/config/install/setup.ps1'
+[3.890s] INFO:colcon.colcon_core.shell:Creating prefix script '/sim_ws/src/f1tenth_gym_ros/config/install/local_setup.sh'
+[3.892s] INFO:colcon.colcon_core.shell:Creating prefix util module '/sim_ws/src/f1tenth_gym_ros/config/install/_local_setup_util_sh.py'
+[3.893s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/sim_ws/src/f1tenth_gym_ros/config/install/setup.sh'
+[3.902s] INFO:colcon.colcon_core.shell:Creating prefix script '/sim_ws/src/f1tenth_gym_ros/config/install/local_setup.bash'
+[3.990s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/sim_ws/src/f1tenth_gym_ros/config/install/setup.bash'
+[3.993s] INFO:colcon.colcon_core.shell:Creating prefix script '/sim_ws/src/f1tenth_gym_ros/config/install/local_setup.zsh'
+[3.994s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/sim_ws/src/f1tenth_gym_ros/config/install/setup.zsh'

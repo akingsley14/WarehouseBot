@@ -1,0 +1,16 @@
+slam_toolbox:
+  ros__parameters:
+    use_sim_time: true
+    scan_topic: /scan           # matches gym_bridge LaserScan topic
+    map_frame: map
+    odom_frame: odom
+    base_frame: base_link
+    laser_min_range: 0.05
+    laser_max_range: 30.0
+    laser_scan_beams: 1080      # matches gym_bridge.py
+    mode: async
+    resolution: 0.05
+    publish_period_sec: 0.1
+    transform_publish_period_sec: 0.05
+    map_publish_period_sec: 0.3
+

@@ -1,0 +1,165 @@
+robot_description:
+  ros__parameters:
+    footprint: "[[0.3, 0.2], [0.3, -0.2], [-0.3, -0.2], [-0.3, 0.2]]"
+
+
+planner_server:
+  ros__parameters:
+    use_sim_time: true
+    expected_planner_frequency: 5.0
+    robot_base_frame: "base_link"
+    planner_plugins: ["GridBased"]
+    GridBased:
+      plugin: "nav2_navfn_planner/NavfnPlanner"
+      tolerance: 0.5
+      use_astar: false
+      allow_unknown: true
+
+controller_server:
+  ros__parameters:
+    use_sim_time: true
+    controller_frequency: 20.0
+    robot_base_frame: "base_link"
+    # DWB MUST know where odom comes from (yours is /ego_racecar/odom)
+    odom_topic: "/ego_racecar/odom"
+
+    min_x_velocity_threshold: 0.001
+    min_theta_velocity_threshold: 0.001
+    progress_checker_plugin: "progress_checker"
+    goal_checker_plugin: "goal_checker"
+    controller_plugins: ["FollowPath"]
+
+    progress_checker:
+      plugin: "nav2_controller::SimpleProgressChecker"
+      required_movement_radius: 0.25
+      movement_time_allowance: 5.0
+
+    goal_checker:
+      plugin: "nav2_controller::SimpleGoalChecker"
+      xy_goal_tolerance: 0.2
+      yaw_goal_tolerance: 0.2
+      stateful: False
+    critics: ["RotateToGoal", "Oscillation", "ObstacleFootprint", "GoalAlign", "PathAlign", "PathDist", "GoalDist"]
+    FollowPath:
+      plugin: "dwb_core::DWBLocalPlanner"
+      debug_trajectory_details: False
+      # Reasonable car-ish limits for the sim; adjust as needed
+      min_vel_x: 0.0
+      max_vel_x: 2.0
+      min_vel_theta: -2.0
+      max_vel_theta:  2.0
+      acc_lim_x: 3.0
+      acc_lim_theta: 4.0
+      vx_samples: 20
+      vtheta_samples: 20
+      sim_time: 1.0
+      linear_granularity: 0.05
+      angular_granularity: 0.025
+      transform_tolerance: 0.2
+      
+      ObstacleFootprint.scale: 0.02
+      PathAlign.scale: 32.0
+      GoalAlign.scale: 24.0
+      PathDist.scale: 32.0
+      GoalDist.scale: 24.0
+
+# --- COSTMAPS (explicit; prevents Foxy crashes when footprint is missing) ---
+
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      use_sim_time: true
+      update_frequency: 10.0
+      publish_frequency: 10.0
+      footprint_padding: 0.01
+      global_frame: "odom"
+      robot_base_frame: "base_link"
+      rolling_window: true
+      width: 6
+      height: 6
+      resolution: 0.05
+      robot_radius: 0.22       # <<< ensure either robot_radius or footprint is set
+      plugins: ["static_layer", "obstacle_layer", "inflation_layer"]
+
+      static_layer:
+        enabled: true
+        map_subscribe_transient_local: true
+
+      obstacle_layer:
+        enabled: true
+        observation_sources: scan
+        scan:
+          topic: "/scan"
+          data_type: "LaserScan"
+          clearing: true
+          marking: true
+          max_obstacle_height: 2.0
+          min_obstacle_height: 1.0
+          obstacle_range: 6.0
+          raytrace_range: 8.0
+
+      inflation_layer:
+        enabled: true
+        inflation_radius: 0.5
+        cost_scaling_factor: 3.0
+
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      use_sim_time: true
+      update_frequency: 5.0
+      publish_frequency: 5.0
+      global_frame: "map"
+      robot_base_frame: "base_link"
+      resolution: 0.05
+      robot_radius: 0.22       # <<< same here
+      footprint_padding: 0.01
+      track_unknown_space: true
+      plugins: ["static_layer", "obstacle_layer", "inflation_layer"]
+
+      static_layer:
+        enabled: true
+        map_subscribe_transient_local: true
+
+      obstacle_layer:
+        enabled: true
+        observation_sources: scan
+        scan:
+          topic: "/scan"
+          data_type: "LaserScan"
+          clearing: true
+          marking: true
+          max_obstacle_height: 2.0
+          min_obstacle_height: 1.0
+          obstacle_range: 6.0
+          raytrace_range: 8.0
+
+      inflation_layer:
+        enabled: true
+        inflation_radius: 0.8
+        cost_scaling_factor: 3.0
+
+bt_navigator:
+  ros__parameters:
+    use_sim_time: true
+    default_bt_xml_filename: "/sim_ws/src/f1tenth_gym_ros/config/navigate_with_replanning.xml"
+    
+    plugin_lib_names:
+      - nav2_compute_path_to_pose_action_bt_node
+      - nav2_follow_path_action_bt_node
+      - nav2_clear_costmap_service_bt_node
+      - nav2_rate_controller_bt_node
+      - nav2_pipeline_sequence_bt_node
+      - nav2_recovery_node_bt_node
+
+map_server:
+  ros__parameters:
+    use_sim_time: true
+    yaml_filename: "/sim_ws/src/f1tenth_gym_ros/maps/levine.yaml"
+
+lifecycle_manager:
+  ros__parameters:
+    use_sim_time: true
+    autostart: true
+    node_names: [map_server, planner_server, controller_server, bt_navigator]
+

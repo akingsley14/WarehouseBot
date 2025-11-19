@@ -1,0 +1,24 @@
+<!--
+  Behavior Tree for Nav2 on ROS 2 Foxy
+  Replans the global path periodically (1 Hz) and follows it.
+  Compatible with Foxy — no unsupported BT nodes.
+-->
+
+<root main_tree_to_execute="MainTree">
+
+  <BehaviorTree ID="MainTree">
+    <PipelineSequence name="NavigateWithReplanning">
+
+      <!-- Replan global path at 1 Hz -->
+      <RateController hz="1.0">
+        <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased"/>
+      </RateController>
+
+      <!-- Follow the computed path -->
+      <FollowPath path="{path}" controller_id="FollowPath"/>
+
+    </PipelineSequence>
+  </BehaviorTree>
+
+</root>
+

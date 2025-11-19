@@ -1,0 +1,3 @@
+[console_scripts]
+cmdvel_to_drive = f1tenth_gym_ros.cmdvel_to_drive:main
+gym_bridge = f1tenth_gym_ros.gym_bridge:main
